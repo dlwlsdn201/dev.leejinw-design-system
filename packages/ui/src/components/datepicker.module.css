@@ -1,0 +1,33 @@
+.controls { position: relative; min-width: 0; }
+.controls .input { padding-inline-end: calc(var(--ds-size-control-touch) + var(--ds-space-2)); }
+.controls[data-open] .input:not([aria-invalid="true"]) { border-color: var(--ds-color-action-default); }
+.header button, .periods button, .days button {
+  display: grid; place-items: center; background: var(--ds-color-surface-default);
+  color: var(--ds-color-text-primary); border: var(--ds-stroke-default) solid transparent;
+  border-radius: var(--ds-radius-md); font: inherit; cursor: pointer;
+}
+.icon { position: absolute; inset-inline-end: var(--ds-space-3); top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ds-color-text-secondary); }
+.calendar { box-sizing: border-box; z-index: var(--ds-z-index-floating); width: 344px; max-width: calc(100vw - var(--ds-space-4)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; padding: var(--ds-space-2); border: var(--ds-stroke-default) solid var(--ds-color-border-control); border-radius: var(--ds-radius-md); background: var(--ds-color-surface-default); color: var(--ds-color-text-primary); font: var(--ds-typography-size-body-sm)/var(--ds-typography-line-height-body-sm) var(--ds-font-family-base), sans-serif; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); padding: var(--ds-space-1); text-align: center; }
+.header button { width: var(--ds-size-control-touch); height: var(--ds-size-control-touch); font-size: var(--ds-typography-size-heading-md); }
+.days { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: 100%; }
+.days th { color: var(--ds-color-text-secondary); font-size: var(--ds-typography-size-caption); font-weight: var(--ds-typography-weight-medium); text-align: center; height: var(--ds-size-control-sm); }
+.days td { padding: var(--ds-space-micro); text-align: center; }
+.days button { width: 100%; min-height: var(--ds-size-control-touch); font-variant-numeric: tabular-nums; }
+.header button:hover:not(:disabled), .periods button:hover:not(:disabled), .days button:hover:not(:disabled) { background: var(--ds-color-surface-accent-subtle); }
+.days button[aria-current='date'] { border-color: var(--ds-color-action-default); }
+.days button[data-selected] { background: var(--ds-color-action-default); color: var(--ds-color-text-on-accent); }
+.days button[data-selected]:hover:not(:disabled) { background: var(--ds-color-action-hover); }
+.header button:disabled, .periods button:disabled, .days button:disabled { cursor: not-allowed; opacity: var(--ds-opacity-disabled); }
+.header button:focus-visible, .periods button:focus-visible, .days button:focus-visible { outline: var(--ds-focus-indicator-width) solid var(--ds-color-focus-ring); outline-offset: 0; }
+@media (forced-colors: active) { .days button[data-selected] { border-color: Highlight; } }
+
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--ds-space-1); }
+.header .periodHeading { width: auto; height: auto; min-height: var(--ds-size-control-touch); padding-inline: var(--ds-space-2); font-size: var(--ds-typography-size-body-sm); font-weight: var(--ds-typography-weight-semibold); }
+.periods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ds-space-2); padding: var(--ds-space-2); }
+.periods button { min-height: var(--ds-size-control-touch); }
+.periods button[data-current='true'] { background: var(--ds-color-action-default); color: var(--ds-color-text-on-accent); }
+.periods button[data-current='true']:hover:not(:disabled) { background: var(--ds-color-action-hover); }
+
+.header .periodHeading { display: inline-flex; align-items: center; gap: var(--ds-space-1); }
+.header .periodHeading::after { content: ''; width: 5px; height: 5px; border-inline-end: 1px solid currentColor; border-block-end: 1px solid currentColor; transform: rotate(45deg) translateY(-1px); }

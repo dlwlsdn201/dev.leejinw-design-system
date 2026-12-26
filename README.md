@@ -6,7 +6,7 @@ GitHub 저장소: [dlwlsdn201/dev.leejinw-design-system](https://github.com/dlwl
 
 ## 구성
 
-- `packages/ui`: DTCG 토큰 원본, CSS custom properties, React 컴포넌트 19개
+- `packages/ui`: DTCG 토큰 원본, CSS custom properties, React 컴포넌트 20개
 - `apps/docs`: 한·영 전환이 가능한 카탈로그와 Storybook 상태 문서
 - `apps/next-smoke`: Next.js App Router 소비 환경 확인용 작은 앱
 - `PRD.md`: 기획과 완료 기준
@@ -79,7 +79,7 @@ Figma 연결 환경에는 Pretendard Variable이 없어 텍스트 스타일은 `
 
 ## 배포 상태
 
-`packages/ui`의 `@dev.leejinw/ui@0.1.0`을 npm에 공개 게시했습니다. 인증 없는 별도 프로젝트에서 설치하고 CSS·폰트·타입 선언·라이선스 포함을 확인했습니다. `apps/docs`와 `apps/next-smoke`는 문서·소비 검증용입니다. 다크 모드, 날짜 입력, 테이블은 후속 범위입니다.
+`packages/ui`의 `@dev.leejinw/ui@0.1.0`을 npm에 공개 게시했습니다. 인증 없는 별도 프로젝트에서 설치하고 CSS·폰트·타입 선언·라이선스 포함을 확인했습니다. `apps/docs`와 `apps/next-smoke`는 문서·소비 검증용입니다. 다크 모드와 테이블은 후속 범위입니다. 날짜 입력은 0.2.0에서 제공하도록 준비했습니다.
 
 ## 초기 검증 기록
 
@@ -93,3 +93,12 @@ Select·RadioGroup·Switch·Dialog·AlertDialog·DropdownMenu·Popover·Tooltip�
 - [API와 사용 예시](docs/COMPONENT_EXPANSION.md)
 - [Figma 상태별 시안](https://www.figma.com/design/ifKbIexGO4cYM07mjr15wA?node-id=57-57)
 - 검증: 타입·린트·13개 테스트, UI·카탈로그·Next.js·Storybook 빌드, Chrome KO/EN 320/1440px 주요 동작, 별도 tarball 소비 타입·Vite 빌드 통과. 전체 접근성 인증이나 npm 출시 승인으로 간주하지 않습니다.
+
+
+## 0.2.0 — DatePicker (2026-12-26)
+
+- 신규 `DatePicker`: 단일 텍스트 날짜 입력, 디자인 토큰 적용 달력, 연도·월 선택, 날짜 범위 및 폼 유효성 검증. 한·영 번역은 소비 앱에서 지정합니다.
+- 날짜값은 시간대 변환 없이 `YYYY-MM-DD`로 관리합니다.
+- 기존 Select/Dropdown 팝오버 열기·닫기 모션 및 모션 감소 설정을 공유합니다.
+- 사용자 최종 디자인 승인: 2026-12-26. 기존 API·토큰·의존성 변경 없음.
+- [DatePicker 사용법](packages/ui/README.md#datepicker-020)

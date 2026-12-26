@@ -1,6 +1,6 @@
 {
   "name": "@dev.leejinw/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Light-mode React UI components and design tokens for personal projects",
   "license": "MIT",
   "publishConfig": { "access": "public" },
