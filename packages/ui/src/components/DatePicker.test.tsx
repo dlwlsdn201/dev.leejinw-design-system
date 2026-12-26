@@ -1,0 +1,110 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { DatePicker } from './DatePicker';
+
+const labels = { openCalendar: 'Open calendar', previousMonth: 'Previous month', nextMonth: 'Next month', invalidDate: 'Enter a real date in YYYY-MM-DD format', outOfRange: 'Date is outside the allowed range' };
+
+describe('DatePicker', () => {
+  it('selects date-only values by keyboard, restores focus and submits the ISO string', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<form aria-label="Booking"><DatePicker label="Date" name="date" labels={labels} defaultValue="2024-02-28" onValueChange={onValueChange} /></form>);
+    const trigger = screen.getByRole('combobox', { name: 'Date' });
+    await user.click(trigger);
+    await user.keyboard('{ArrowDown}');
+    const chosen = screen.getByRole('button', { name: /February 28, 2024/ });
+    expect(chosen).toHaveFocus();
+    await user.keyboard('{ArrowRight}{Enter}');
+    expect(screen.getByRole('combobox', { name: 'Date' })).toHaveValue('2024-02-29');
+    expect(onValueChange).toHaveBeenLastCalledWith('2024-02-29');
+    expect(new FormData(screen.getByRole('form') as HTMLFormElement).get('date')).toBe('2024-02-29');
+    expect(trigger).toHaveFocus();
+  });
+  it('opens from the input without moving focus, permits typing, and follows the typed month', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Date" labels={labels} defaultValue="2024-02-28" />);
+    const input = screen.getByRole('combobox', { name: 'Date' });
+    await user.click(input);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Open calendar' })).not.toBeInTheDocument();
+    expect(input).toHaveFocus();
+    await user.clear(input);
+    await user.type(input, '2024-03-15');
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('2024-03-15');
+    expect(screen.getByRole('grid', { name: 'March 2024' })).toBeInTheDocument();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('button', { name: /March 15, 2024/ })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue('2024-03-15');
+  });
+  it('selects year and month views without committing until a day is chosen', async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<DatePicker label="Date" labels={labels} defaultValue="2024-02-28" min="2023-03-01" max="2026-08-20" onValueChange={onValueChange} />);
+    const input = screen.getByRole('combobox', { name: 'Date' });
+    await user.click(input);
+    await user.click(screen.getByRole('button', { name: '2024' }));
+    await user.click(screen.getByRole('button', { name: '2026' }));
+    expect(screen.getByRole('button', { name: 'September' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'August' }));
+    expect(screen.getByRole('grid', { name: 'August 2026' })).toBeVisible();
+    expect(input).toHaveValue('2024-02-28');
+    expect(onValueChange).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /August 19, 2026/ }));
+    expect(onValueChange).toHaveBeenCalledWith('2026-08-19');
+    expect(input).toHaveFocus();
+  });
+  it('opens month mode directly and navigates year pages with bounded options', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Date" labels={labels} defaultValue="2024-02-28" min="2001-01-01" max="2030-12-31" />);
+    const input = screen.getByRole('combobox', { name: 'Date' });
+    await user.click(input);
+    await user.click(screen.getByRole('button', { name: 'February' }));
+    await user.click(screen.getByRole('button', { name: 'June' }));
+    expect(screen.getByRole('grid', { name: 'June 2024' })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: '2024' }));
+    await user.click(screen.getByRole('button', { name: '2001–2012' }));
+    expect(screen.getByRole('button', { name: '2012' })).toBeVisible();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(input).toHaveValue('2024-02-28');
+  });
+  it('rejects impossible dates and out-of-range dates and accepts leap day', () => {
+    render(<DatePicker label="Date" labels={labels} required min="2024-02-01" max="2024-02-29" hint="YYYY-MM-DD" />);
+    const input = screen.getByRole('combobox', { name: 'Date' });
+    expect(input).toBeInvalid();
+    fireEvent.change(input, { target: { value: '2024-02-30' } });
+    expect(input).toBeInvalid();
+    fireEvent.change(input, { target: { value: '2024-03-01' } });
+    expect(input).toBeInvalid();
+    fireEvent.change(input, { target: { value: '2024-02-29' } });
+    expect(input).toBeValid();
+    expect(input).toHaveAccessibleDescription('YYYY-MM-DD');
+  });
+  it('keeps controlled dates unchanged until the caller updates and disables the field', () => {
+    const onValueChange = vi.fn();
+    const { rerender } = render(<DatePicker label="Date" labels={labels} value="2024-02-10" onValueChange={onValueChange} />);
+    const input = screen.getByRole('combobox', { name: 'Date' });
+    fireEvent.change(input, { target: { value: '2024-02-11' } });
+    expect(onValueChange).toHaveBeenLastCalledWith('2024-02-11');
+    expect(input).toHaveValue('2024-02-10');
+    rerender(<DatePicker label="Date" labels={labels} value="2024-02-11" disabled />);
+    expect(input).toBeDisabled();
+    expect(screen.queryByRole('button', { name: 'Open calendar' })).not.toBeInTheDocument();
+  });
+  it('honors date bounds in the calendar and Escape dismisses without changing value', async () => {
+    const user = userEvent.setup();
+    render(<DatePicker label="Date" labels={labels} defaultValue="2024-02-15" min="2024-02-15" max="2024-02-20" />);
+    await user.click(screen.getByRole('combobox', { name: 'Date' }));
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /February 14, 2024/ })).toBeDisabled();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('combobox', { name: 'Date' })).toHaveValue('2024-02-15');
+  });
+});

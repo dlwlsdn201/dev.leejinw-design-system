@@ -41,3 +41,26 @@ export const Example = () => (
 기존 6종에 Select, RadioGroup, Switch, Dialog, AlertDialog, DropdownMenu, Popover, Tooltip, Tabs, Alert, Toast, Skeleton, Spinner를 추가했습니다. 한영 문구는 소비 앱에서 전달합니다.
 
 API·조합 예시·접근성 계약: [컴포넌트 확장 가이드](https://github.com/dlwlsdn201/dev.leejinw-design-system/blob/main/docs/COMPONENT_EXPANSION.md). 설치 후 `@dev.leejinw/ui/styles.css`를 명시적으로 불러오세요.
+
+### DatePicker (0.2.0)
+
+`DatePicker`는 토큰을 적용한 달력 팝오버와 직접 입력을 제공하는 날짜 전용 필드입니다. 앱에서 번역 문구를 공급하고 `locale`로 달력 언어를 지정합니다. 값·최소/최대일은 `YYYY-MM-DD` 문자열로 다루며 시간대 변환이 없습니다.
+
+```tsx
+<DatePicker
+  label="희망 날짜"
+  name="preferredDate"
+  locale="ko-KR"
+  min="2027-01-01"
+  required
+  labels={{
+    openCalendar: '달력 열기',
+    previousMonth: '이전 달',
+    nextMonth: '다음 달',
+    invalidDate: '올바른 YYYY-MM-DD 날짜를 입력하세요.',
+    outOfRange: '선택 가능한 날짜 범위를 확인하세요.',
+  }}
+/>
+```
+
+`defaultValue` 또는 `value` + `onValueChange`를 사용하세요. 직접 입력 중 콜백에 임시 문자열이 전달될 수 있으므로 서버에서도 날짜 형식과 범위를 검증해야 합니다. 선택 가능한 날짜는 네이티브 폼 유효성 검사에 반영됩니다. 입력 필드를 클릭하면 달력이 열리고 그대로 타이핑할 수 있습니다. 달력 아이콘은 클릭 영역 전체가 입력 필드인 장식 아이콘으로 표시합니다. 입력 중 ArrowDown으로 날짜 탐색을 시작합니다. 달력의 연도와 월 제목을 각각 눌러 탐색 범위를 이동하며, 날짜를 최종 선택하기 전까지 입력값은 변경되지 않습니다. 달력에서 방향키, Home/End, PageUp/PageDown(Shift로 연도 이동), Enter/Space로 날짜를 탐색·선택하고 Escape로 닫을 수 있습니다. `hint`, `error`, `disabled`, `readOnly`, `required`를 지원합니다.

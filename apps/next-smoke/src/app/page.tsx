@@ -1,4 +1,4 @@
-import { Badge, Button, Dialog, DialogClose, DialogContent, DialogTrigger, Select, Switch, TextField } from '@dev.leejinw/ui';
+import { Badge, Button, DatePicker, Dialog, DialogClose, DialogContent, DialogTrigger, Select, Switch, TextField } from '@dev.leejinw/ui';
 
 /** Renders package components inside the Next.js App Router. */
 const HomePage = () => (
@@ -6,6 +6,7 @@ const HomePage = () => (
     <h1>Design system integration</h1>
     <Badge tone="accent">Next.js</Badge>
     <TextField label="프로젝트 이름 / Project name" placeholder="Quiet Precision" />
+    <DatePicker label="희망 날짜 / Preferred date" name="preferredDate" locale="ko-KR" labels={{ openCalendar: '달력 열기', previousMonth: '이전 달', nextMonth: '다음 달', invalidDate: '올바른 날짜를 입력하세요.', outOfRange: '선택 가능한 날짜를 확인하세요.' }} />
     <Button>저장 / Save</Button>
     <Select label="정렬 / Sort" defaultValue="recent" options={[{ value: 'recent', label: '최신순 / Newest' }, { value: 'name', label: '이름순 / Name' }]} />
     <Switch label="자동 저장 / Autosave" defaultChecked />

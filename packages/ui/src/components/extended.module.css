@@ -82,14 +82,14 @@
 .selectTrigger[data-state='open']:not([aria-invalid='true']) { border-color: var(--ds-color-action-default); }
 .selectIcon { transition: transform var(--ds-duration-normal) ease-out, box-shadow var(--ds-duration-fast) ease-out; }
 .selectTrigger[data-state='open'] .selectIcon { transform: rotate(180deg); }
-.selectContent, .menu, .popover, .tooltip {
+.selectContent, .menu, .popover, .calendarMotion, .tooltip {
   --motion-offset: var(--ds-space-1);
 }
-.selectContent[data-side='top'], .menu[data-side='top'], .popover[data-side='top'], .tooltip[data-side='top'] { --motion-offset: calc(-1 * var(--ds-space-1)); }
-.selectContent[data-state='open'], .menu[data-state='open'], .popover[data-state='open'], .tooltip[data-state='delayed-open'], .tooltip[data-state='instant-open'], .dialog[data-state='open'], .toast[data-state='open'] {
+.selectContent[data-side='top'], .menu[data-side='top'], .popover[data-side='top'], .calendarMotion[data-side='top'], .tooltip[data-side='top'] { --motion-offset: calc(-1 * var(--ds-space-1)); }
+.selectContent[data-state='open'], .menu[data-state='open'], .popover[data-state='open'], .calendarMotion[data-state='open'], .tooltip[data-state='delayed-open'], .tooltip[data-state='instant-open'], .dialog[data-state='open'], .toast[data-state='open'] {
   animation: guided-enter var(--ds-duration-normal) ease-out both;
 }
-.selectContent[data-state='closed'], .menu[data-state='closed'], .popover[data-state='closed'], .tooltip[data-state='closed'], .dialog[data-state='closed'], .toast[data-state='closed'] {
+.selectContent[data-state='closed'], .menu[data-state='closed'], .popover[data-state='closed'], .calendarMotion[data-state='closed'], .tooltip[data-state='closed'], .dialog[data-state='closed'], .toast[data-state='closed'] {
   animation: guided-exit var(--ds-duration-fast) ease-in both;
 }
 .overlay[data-state='open'] { animation: guided-overlay-enter var(--ds-duration-normal) ease-out both; }
@@ -105,7 +105,7 @@
 @keyframes guided-swipe-exit { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .selectTrigger, .menuItem, .switch, .switchThumb, .close, .tab, .selectIcon, .toast[data-swipe='cancel'] { transition: none; }
-  .selectContent, .menu, .popover, .tooltip, .dialog, .overlay, .toast, .tabPanel { animation: none !important; }
+  .selectContent, .menu, .popover, .calendarMotion, .tooltip, .dialog, .overlay, .toast, .tabPanel { animation: none !important; }
 }
 
 .radio {

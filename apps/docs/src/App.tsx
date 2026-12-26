@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Badge, Button, Checkbox, Link, Textarea, TextField } from '@dev.leejinw/ui';
+import { Badge, Button, Checkbox, DatePicker, Link, Textarea, TextField } from '@dev.leejinw/ui';
 import tokens from '@dev.leejinw/ui/tokens.json';
 import { ExpansionExamples } from './examples/ExpansionExamples';
 
@@ -234,6 +234,7 @@ const App = () => {
             <article className="component-panel"><div className="panel-head"><h3>{copy.textarea}</h3><span>INPUT</span></div><p>{copy.textareaDescription}</p><Textarea label={copy.description} placeholder={copy.descriptionPlaceholder} /></article>
             <article className="component-panel"><div className="panel-head"><h3>{copy.checkbox}</h3><span>SELECTION</span></div><p>{copy.checkboxDescription}</p><Checkbox label={copy.checkboxLabel} hint={copy.checkboxHint} checked={isChecked} onChange={(event) => setIsChecked(event.target.checked)} /></article>
             <article className="component-panel"><div className="panel-head"><h3>{copy.badge}</h3><span>STATUS</span></div><p>{copy.badgeDescription}</p><div className="example-row"><Badge>{copy.badgeNeutral}</Badge><Badge tone="accent">{copy.badgeAccent}</Badge><Badge tone="error">{copy.badgeError}</Badge></div></article>
+            <article className="component-panel"><div className="panel-head"><h3>{language === 'ko' ? '날짜 선택' : 'Date picker'}</h3><span>DATE</span></div><p>{language === 'ko' ? '달력 또는 YYYY-MM-DD로 날짜를 입력합니다.' : 'Select a date or enter YYYY-MM-DD.'}</p><DatePicker label={language === 'ko' ? '희망 날짜' : 'Preferred date'} locale={language === 'ko' ? 'ko-KR' : 'en-US'} labels={language === 'ko' ? { openCalendar: '달력 열기', previousMonth: '이전 달', nextMonth: '다음 달', invalidDate: '올바른 날짜를 입력하세요.', outOfRange: '선택 가능한 날짜 범위를 확인하세요.' } : { openCalendar: 'Open calendar', previousMonth: 'Previous month', nextMonth: 'Next month', invalidDate: 'Enter a valid date.', outOfRange: 'Check the available date range.' }} /></article>
             <ExpansionExamples language={language} />
           </div>
         </section>

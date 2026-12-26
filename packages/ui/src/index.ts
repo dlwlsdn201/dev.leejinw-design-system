@@ -25,3 +25,4 @@ export * from './components/Alert';
 export * from './components/Toast';
 export * from './components/Skeleton';
 export * from './components/Spinner';
+export * from './components/DatePicker';
